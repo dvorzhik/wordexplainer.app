@@ -100,7 +100,6 @@
     const switchButtons = Array.from(document.querySelectorAll('[data-switch]'));
     const statusAnnouncer = document.getElementById('statusAnnouncer');
     const usageEyebrow = document.getElementById('usageEyebrow');
-    const langSelect = document.getElementById('langSelect');
     const metaDescEl = document.querySelector('meta[name="description"]');
     const tplExtIcon = document.getElementById('tplExtIcon');
     const tplPinIcon = document.getElementById('tplPinIcon');
@@ -162,10 +161,6 @@
 
       if (metaDescEl && dict.metaDesc) {
         metaDescEl.setAttribute('content', dict.metaDesc);
-      }
-
-      if (langSelect && langSelect.value !== normalized) {
-        langSelect.value = normalized;
       }
 
       for (const el of document.querySelectorAll('[data-i18n]')) {
@@ -407,33 +402,6 @@
         pollPinState();
       }
     });
-
-    if (langSelect && i18n) {
-      langSelect.addEventListener('change', () => {
-        const nextLang = i18n.normalizeLangCode(langSelect.value);
-        if (!nextLang || nextLang === currentLang) {
-          return;
-        }
-        const previousLang = currentLang;
-        i18n.writeStoredLang(nextLang);
-        applyLanguage(nextLang);
-
-        if (window.history && typeof window.history.replaceState === 'function') {
-          const nextParams = new URLSearchParams(window.location.search);
-          if (nextParams.has('lang')) {
-            nextParams.set('lang', nextLang);
-            const searchStr = nextParams.toString();
-            const nextUrl = `${window.location.pathname}${searchStr ? `?${searchStr}` : ''}${window.location.hash}`;
-            window.history.replaceState(null, '', nextUrl);
-          }
-        }
-
-        analytics.track('welcome_language_change', {
-          from_lang: previousLang,
-          to_lang: nextLang,
-        });
-      });
-    }
 
     // Apply initial language and mode, then report page open event.
     applyLanguage(currentLang);

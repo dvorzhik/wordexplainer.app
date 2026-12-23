@@ -1,12 +1,10 @@
 /**
  * Word Explainer Welcome Page — 14-language i18n dictionary and locale resolver.
  * Supports automatic browser language detection, ?lang= query override,
- * localStorage persistence, and RTL direction switching for Hebrew.
+ * and RTL direction switching for Hebrew.
  */
 (function initWordExplainerI18n(globalScope) {
   'use strict';
-
-  const STORAGE_KEY = 'we_welcome_lang';
 
   const LANGUAGES = Object.freeze([
     { code: 'en', label: 'English', dir: 'ltr' },
@@ -942,22 +940,6 @@
     return SUPPORTED_SET.has(mapped) ? mapped : null;
   }
 
-  function readStoredLang() {
-    try {
-      return normalizeLangCode(globalScope.localStorage.getItem(STORAGE_KEY));
-    } catch {
-      return null;
-    }
-  }
-
-  function writeStoredLang(lang) {
-    try {
-      globalScope.localStorage.setItem(STORAGE_KEY, lang);
-    } catch {
-      // Ignore storage errors in restricted browsing contexts.
-    }
-  }
-
   function detectBrowserLang() {
     const nav = globalScope.navigator;
     if (!nav) {
@@ -983,11 +965,6 @@
       return { lang: queryLang, source: 'query' };
     }
 
-    const storedLang = readStoredLang();
-    if (storedLang) {
-      return { lang: storedLang, source: 'storage' };
-    }
-
     return { lang: detectBrowserLang(), source: 'browser' };
   }
 
@@ -998,10 +975,7 @@
 
   globalScope.WordExplainerI18n = Object.freeze({
     LANGUAGES,
-    STORAGE_KEY,
     normalizeLangCode,
-    readStoredLang,
-    writeStoredLang,
     detectBrowserLang,
     resolveInitialLang,
     getDictionary,
