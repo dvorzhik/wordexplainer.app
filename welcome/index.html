@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Get started with Word Explainer for Chrome — pin the icon to your toolbar and highlight any word or phrase for an instant, context-aware explanation."
+    />
+    <title>Pin Word Explainer to Your Toolbar</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icon-32.png" />
+    <link rel="stylesheet" href="../assets/welcome.css" />
+  </head>
+  <body data-mode="pin">
+    <script>
+      (function applyInitialModeBeforePaint() {
+        var hash = window.location.hash.replace(/^#/, '').trim().toLowerCase();
+        var mode = 'pin';
+        if (hash === 'pin' || hash === 'usage') {
+          mode = hash;
+        } else if (new URLSearchParams(window.location.search).get('pinned') === '1') {
+          mode = 'usage';
+        }
+        document.body.dataset.mode = mode;
+      })();
+    </script>
+
+    <div id="statusAnnouncer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <span class="brand">
+          <img
+            class="brand-icon"
+            src="../assets/icon-128.png"
+            width="32"
+            height="32"
+            alt=""
+          />
+          <span>Word Explainer</span>
+        </span>
+
+        <div class="mode-switcher" role="group" aria-label="Onboarding step">
+          <button
+            type="button"
+            class="mode-tab"
+            data-switch="pin"
+            aria-pressed="true"
+          >
+            1. Pin icon
+          </button>
+          <button
+            type="button"
+            class="mode-tab"
+            data-switch="usage"
+            aria-pressed="false"
+          >
+            2. How to use
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <!-- MODE 1: PIN TO TOOLBAR -->
+          <div class="hero-view" data-view="pin">
+            <div class="hero-copy">
+              <span class="eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                <span>One quick step</span>
+              </span>
+
+              <h1 class="hero-title">Pin Word Explainer to your toolbar</h1>
+
+              <p class="hero-lead">
+                Keep instant word lookup and language settings one click away on every tab. This page updates automatically as soon as you pin it.
+              </p>
+
+              <ol class="steps-list">
+                <li class="step-item">
+                  <span class="step-badge" aria-hidden="true">1</span>
+                  <p class="step-text">
+                    Click the <strong>Extensions</strong> icon
+                    <svg class="inline-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5a2.7 2.7 0 0 1 0 5.4H2V20c0 1.1.9 2 2 2h3.8v-1.5a2.7 2.7 0 0 1 5.4 0V22H17c1.1 0 2-.9 2-2v-4h1.5a2.5 2.5 0 0 0 0-5Z" />
+                    </svg>
+                    in the top-right corner of Chrome.
+                  </p>
+                </li>
+                <li class="step-item">
+                  <span class="step-badge" aria-hidden="true">2</span>
+                  <p class="step-text">
+                    Click the <strong>Pin</strong> icon
+                    <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 17v5" />
+                      <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1Z" />
+                    </svg>
+                    next to <strong>Word Explainer</strong>.
+                  </p>
+                </li>
+              </ol>
+
+              <p class="hero-hint">
+                <span>Already pinned?</span>
+                <button type="button" class="text-link-btn" data-switch="usage">
+                  See how to use it &rarr;
+                </button>
+              </p>
+            </div>
+
+            <div class="hero-visual">
+              <div
+                class="visual-frame"
+                role="img"
+                aria-label="Illustration of Chrome's top-right toolbar showing the Extensions puzzle icon and the Pin button next to Word Explainer"
+              >
+                <div class="browser-top" aria-hidden="true">
+                  <div class="window-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                  <div class="omnibox">wordexplainer.app/welcome</div>
+                  <div class="toolbar-actions">
+                    <span class="toolbar-btn toolbar-btn-puzzle">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5a2.7 2.7 0 0 1 0 5.4H2V20c0 1.1.9 2 2 2h3.8v-1.5a2.7 2.7 0 0 1 5.4 0V22H17c1.1 0 2-.9 2-2v-4h1.5a2.5 2.5 0 0 0 0-5Z" />
+                      </svg>
+                      <span class="callout-badge">1</span>
+                    </span>
+                    <span class="toolbar-avatar"></span>
+                  </div>
+                </div>
+
+                <div class="browser-canvas" aria-hidden="true">
+                  <div class="page-skeleton">
+                    <div class="skeleton-line w-lg"></div>
+                    <div class="skeleton-line w-md"></div>
+                    <div class="skeleton-line w-sm"></div>
+                    <div class="skeleton-line w-md"></div>
+                  </div>
+
+                  <div class="extensions-menu">
+                    <div class="extensions-menu-header">
+                      <span>Extensions</span>
+                    </div>
+                    <div class="extensions-menu-sub">Full access</div>
+
+                    <div class="extension-row extension-row-highlight">
+                      <div class="extension-meta">
+                        <img
+                          class="extension-meta-icon"
+                          src="../assets/icon-128.png"
+                          width="24"
+                          height="24"
+                          alt=""
+                        />
+                        <span class="extension-name">Word Explainer</span>
+                      </div>
+                      <span class="pin-target">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 17v5" />
+                          <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1Z" />
+                        </svg>
+                        <span class="callout-badge">2</span>
+                      </span>
+                    </div>
+
+                    <div class="extension-row extension-row-muted">
+                      <div class="extension-meta">
+                        <span class="extension-placeholder-icon"></span>
+                        <span class="extension-name">Another Extension</span>
+                      </div>
+                      <span class="pin-target-muted">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 17v5" />
+                          <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1Z" />
+                        </svg>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MODE 2: READY TO USE -->
+          <div class="hero-view" data-view="usage" hidden>
+            <div class="hero-copy">
+              <span class="eyebrow eyebrow-ok">
+                <svg class="eyebrow-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                <span id="usageEyebrow">You're all set</span>
+              </span>
+
+              <h1 class="hero-title">Highlight any word to get an instant explanation</h1>
+
+              <p class="hero-lead">
+                Select a word, term, phrase, or acronym on any webpage, then click <strong>Explain</strong> to read a short, context-aware definition without leaving the page.
+              </p>
+
+              <div class="try-box">
+                <p class="try-label">Try it right here</p>
+                <p class="try-sample">
+                  Highlight a term below: Modern payment APIs rely on
+                  <span class="try-word">idempotency</span> keys and
+                  <span class="try-word">heuristic</span> checks to keep
+                  <span class="try-word">amortized</span> latency predictable.
+                </p>
+              </div>
+
+              <p class="hero-hint">
+                <span>Need the toolbar shortcut?</span>
+                <button type="button" class="text-link-btn" data-switch="pin">
+                  Show pin guide
+                </button>
+              </p>
+            </div>
+
+            <div class="hero-visual">
+              <div
+                class="visual-frame"
+                role="img"
+                aria-label="Illustration showing a highlighted word on a webpage, the floating Explain button, and the Word Explainer definition card"
+              >
+                <div class="usage-stage" aria-hidden="true">
+                  <div class="mock-article">
+                    <p class="mock-article-kicker">On any webpage</p>
+                    <p class="mock-article-text">
+                      In distributed systems, <span class="mock-selected">idempotency</span> ensures that retrying a network request won't charge a customer twice.
+                    </p>
+                    <div class="mock-pill-row">
+                      <span class="mock-pill">
+                        <svg class="mock-pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z" />
+                        </svg>
+                        <span>Explain</span>
+                      </span>
+                      <span class="mock-pill-arrow">&larr; Click the floating button</span>
+                    </div>
+                  </div>
+
+                  <div class="mock-card">
+                    <div class="mock-card-header">
+                      <div>
+                        <p class="mock-card-brand">Word Explainer</p>
+                        <p class="mock-card-term">idempotency</p>
+                      </div>
+                      <img
+                        class="mock-card-icon"
+                        src="../assets/icon-128.png"
+                        width="24"
+                        height="24"
+                        alt=""
+                      />
+                    </div>
+                    <div class="mock-card-body">
+                      <div>
+                        <p class="mock-section-label">Definition</p>
+                        <p class="mock-section-text">
+                          A property of an operation where running it multiple times produces the same result as running it once.
+                        </p>
+                      </div>
+                      <div class="mock-context-box">
+                        <p class="mock-section-label">In this context</p>
+                        <p class="mock-section-text">
+                          Protects payment retries from creating duplicate charges when a request is sent more than once.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tips-section" aria-labelledby="tipsHeading">
+        <div class="container">
+          <div class="tips-header">
+            <h2 id="tipsHeading" class="tips-heading">Good to know</h2>
+            <span class="scroll-cue" aria-hidden="true">3 quick tips &darr;</span>
+          </div>
+
+          <div class="tips-grid">
+            <article class="tip-card">
+              <span class="tip-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z" />
+                </svg>
+              </span>
+              <h3 class="tip-title">Context-aware answers</h3>
+              <p class="tip-body">
+                Word Explainer reads the surrounding sentence so acronyms, jargon, and idioms match what you are actually reading.
+              </p>
+            </article>
+
+            <article class="tip-card">
+              <span class="tip-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M2 12h20" />
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" />
+                </svg>
+              </span>
+              <h3 class="tip-title">Matches your language</h3>
+              <p class="tip-body">
+                Explanations automatically match the page's language, or you can lock a preferred language anytime from the popup.
+              </p>
+            </article>
+
+            <article class="tip-card">
+              <span class="tip-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+              </span>
+              <h3 class="tip-title">Quick lookup from the toolbar</h3>
+              <p class="tip-body">
+                Click the pinned Word Explainer icon to type any word manually or pause on-page selection with a single toggle.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p class="footer-note">Word Explainer for Chrome</p>
+        <p class="footer-note">Tip: Press Esc or click outside a card to dismiss it instantly.</p>
+      </div>
+    </footer>
+
+    <script src="../assets/analytics.js" defer></script>
+    <script src="../assets/welcome.js" defer></script>
+  </body>
+</html>
