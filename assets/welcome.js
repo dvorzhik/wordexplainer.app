@@ -79,11 +79,18 @@
     const analytics = window.WordExplainerAnalytics || { init() {}, track() {} };
     analytics.init();
 
+    const i18n = window.WordExplainerI18n || null;
+    const initialLangInfo = i18n
+      ? i18n.resolveInitialLang(window.location.search)
+      : { lang: 'en', source: 'fallback' };
+
     const params = new URLSearchParams(window.location.search);
     const extensionId = resolveExtensionId(params);
     const initial = resolveInitialState(window.location);
 
     let currentMode = initial.mode;
+    let currentLang = initialLangInfo.lang;
+    let isAutoSwitched = false;
     let manualOverride = initial.manualOverride;
     let pollTimerId = null;
     let pollInFlight = false;
@@ -93,9 +100,168 @@
     const switchButtons = Array.from(document.querySelectorAll('[data-switch]'));
     const statusAnnouncer = document.getElementById('statusAnnouncer');
     const usageEyebrow = document.getElementById('usageEyebrow');
+    const langSelect = document.getElementById('langSelect');
+    const metaDescEl = document.querySelector('meta[name="description"]');
+    const tplExtIcon = document.getElementById('tplExtIcon');
+    const tplPinIcon = document.getElementById('tplPinIcon');
+
+    function getDict() {
+      return i18n ? i18n.getDictionary(currentLang) : null;
+    }
+
+    function createSpanWithClass(className, text) {
+      const span = document.createElement('span');
+      span.className = className;
+      span.textContent = text;
+      return span;
+    }
+
+    function renderRichTemplate(element, template, tokenFactories) {
+      if (!element || typeof template !== 'string') {
+        return;
+      }
+      const fragment = document.createDocumentFragment();
+      const parts = template.split(/(\*\*[^*]+\*\*|\{[a-zA-Z0-9_]+\})/g);
+
+      for (const part of parts) {
+        if (!part) {
+          continue;
+        }
+        if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+          const strong = document.createElement('strong');
+          strong.textContent = part.slice(2, -2);
+          fragment.appendChild(strong);
+        } else if (part.startsWith('{') && part.endsWith('}')) {
+          const tokenName = part.slice(1, -1);
+          const factory = tokenFactories[tokenName];
+          if (typeof factory === 'function') {
+            const node = factory();
+            if (node) {
+              fragment.appendChild(node);
+            }
+          }
+        } else {
+          fragment.appendChild(document.createTextNode(part));
+        }
+      }
+
+      element.replaceChildren(fragment);
+    }
+
+    function applyLanguage(langCode) {
+      if (!i18n) {
+        return;
+      }
+      const normalized = i18n.normalizeLangCode(langCode) || 'en';
+      currentLang = normalized;
+      const dict = i18n.getDictionary(normalized);
+      const isRtl = dict.dir === 'rtl';
+
+      document.documentElement.lang = normalized;
+      document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+
+      if (metaDescEl && dict.metaDesc) {
+        metaDescEl.setAttribute('content', dict.metaDesc);
+      }
+
+      if (langSelect && langSelect.value !== normalized) {
+        langSelect.value = normalized;
+      }
+
+      for (const el of document.querySelectorAll('[data-i18n]')) {
+        const key = el.dataset.i18n;
+        if (key && typeof dict[key] === 'string') {
+          el.textContent = dict[key];
+        }
+      }
+
+      for (const el of document.querySelectorAll('[data-i18n-aria]')) {
+        const key = el.dataset.i18nAria;
+        if (key && typeof dict[key] === 'string') {
+          el.setAttribute('aria-label', dict[key]);
+        }
+      }
+
+      for (const el of document.querySelectorAll('[data-i18n-arrow-end]')) {
+        const key = el.dataset.i18nArrowEnd;
+        if (key && typeof dict[key] === 'string') {
+          el.textContent = `${dict[key]} ${isRtl ? '\u2190' : '\u2192'}`;
+        }
+      }
+
+      for (const el of document.querySelectorAll('[data-i18n-arrow-start]')) {
+        const key = el.dataset.i18nArrowStart;
+        if (key && typeof dict[key] === 'string') {
+          el.textContent = `${isRtl ? '\u2192' : '\u2190'} ${dict[key]}`;
+        }
+      }
+
+      for (const el of document.querySelectorAll('[data-i18n-arrow-down]')) {
+        const key = el.dataset.i18nArrowDown;
+        if (key && typeof dict[key] === 'string') {
+          el.textContent = `${dict[key]} \u2193`;
+        }
+      }
+
+      const tryWords = Array.isArray(dict.tryWords) ? dict.tryWords : [];
+      const tokenFactories = {
+        extIcon: () => (tplExtIcon ? tplExtIcon.content.cloneNode(true) : null),
+        pinIcon: () => (tplPinIcon ? tplPinIcon.content.cloneNode(true) : null),
+        explain: () => {
+          const strong = document.createElement('strong');
+          strong.lang = 'en';
+          strong.textContent = 'Explain';
+          return strong;
+        },
+        w1: () => createSpanWithClass('try-word', tryWords[0] || 'idempotency'),
+        w2: () => createSpanWithClass('try-word', tryWords[1] || 'heuristic'),
+        w3: () => createSpanWithClass('try-word', tryWords[2] || 'amortized'),
+        selected: () => createSpanWithClass('mock-selected', dict.mockTerm || 'idempotency'),
+      };
+
+      for (const el of document.querySelectorAll('[data-i18n-rich]')) {
+        const key = el.dataset.i18nRich;
+        if (key && typeof dict[key] === 'string') {
+          renderRichTemplate(el, dict[key], tokenFactories);
+        }
+      }
+
+      syncDynamicTextForMode(currentMode, { autoSwitched: isAutoSwitched, announce: false });
+    }
+
+    function syncDynamicTextForMode(mode, options = {}) {
+      const { autoSwitched = false, announce = false } = options;
+      const dict = getDict();
+
+      if (usageEyebrow) {
+        if (dict) {
+          usageEyebrow.textContent = autoSwitched
+            ? dict.usageEyebrowPinned
+            : dict.usageEyebrowReady;
+        } else {
+          usageEyebrow.textContent = autoSwitched ? 'Pinned to toolbar' : "You're all set";
+        }
+      }
+
+      if (dict) {
+        document.title = mode === MODES.USAGE ? dict.titleUsage : dict.titlePin;
+      } else {
+        document.title =
+          mode === MODES.USAGE
+            ? 'How to Use Word Explainer'
+            : 'Pin Word Explainer to Your Toolbar';
+      }
+
+      if (announce && autoSwitched && statusAnnouncer) {
+        statusAnnouncer.textContent = dict
+          ? dict.announcePinned
+          : 'Word Explainer is now pinned to your toolbar. Highlight any word on a webpage to get an instant explanation.';
+      }
+    }
 
     function syncDomForMode(mode, options = {}) {
       const { autoSwitched = false } = options;
+      isAutoSwitched = autoSwitched;
 
       document.body.dataset.mode = mode;
 
@@ -111,19 +277,7 @@
         }
       }
 
-      if (usageEyebrow) {
-        usageEyebrow.textContent = autoSwitched ? 'Pinned to toolbar' : "You're all set";
-      }
-
-      document.title =
-        mode === MODES.USAGE
-          ? 'How to Use Word Explainer'
-          : 'Pin Word Explainer to Your Toolbar';
-
-      if (autoSwitched && statusAnnouncer) {
-        statusAnnouncer.textContent =
-          'Word Explainer is now pinned to your toolbar. Highlight any word on a webpage to get an instant explanation.';
-      }
+      syncDynamicTextForMode(mode, { autoSwitched, announce: autoSwitched });
     }
 
     function stopPolling() {
@@ -254,12 +408,42 @@
       }
     });
 
-    // Apply initial mode and report page open event.
+    if (langSelect && i18n) {
+      langSelect.addEventListener('change', () => {
+        const nextLang = i18n.normalizeLangCode(langSelect.value);
+        if (!nextLang || nextLang === currentLang) {
+          return;
+        }
+        const previousLang = currentLang;
+        i18n.writeStoredLang(nextLang);
+        applyLanguage(nextLang);
+
+        if (window.history && typeof window.history.replaceState === 'function') {
+          const nextParams = new URLSearchParams(window.location.search);
+          if (nextParams.has('lang')) {
+            nextParams.set('lang', nextLang);
+            const searchStr = nextParams.toString();
+            const nextUrl = `${window.location.pathname}${searchStr ? `?${searchStr}` : ''}${window.location.hash}`;
+            window.history.replaceState(null, '', nextUrl);
+          }
+        }
+
+        analytics.track('welcome_language_change', {
+          from_lang: previousLang,
+          to_lang: nextLang,
+        });
+      });
+    }
+
+    // Apply initial language and mode, then report page open event.
+    applyLanguage(currentLang);
     syncDomForMode(currentMode, { autoSwitched: false });
     analytics.track('welcome_open', {
       initial_mode: currentMode,
       source: initial.source,
       has_extension_id: Boolean(extensionId),
+      lang: currentLang,
+      lang_source: initialLangInfo.source,
     });
 
     startPollingIfNeeded();

@@ -41,23 +41,52 @@
           <span>Word Explainer</span>
         </span>
 
-        <div class="mode-switcher" role="group" aria-label="Onboarding step">
-          <button
-            type="button"
-            class="mode-tab"
-            data-switch="pin"
-            aria-pressed="true"
-          >
-            1. Pin icon
-          </button>
-          <button
-            type="button"
-            class="mode-tab"
-            data-switch="usage"
-            aria-pressed="false"
-          >
-            2. How to use
-          </button>
+        <div class="topbar-controls">
+          <div class="mode-switcher" role="group" aria-label="Onboarding step" data-i18n-aria="navGroupAria">
+            <button
+              type="button"
+              class="mode-tab"
+              data-switch="pin"
+              aria-pressed="true"
+              data-i18n="tabPin"
+            >
+              1. Pin icon
+            </button>
+            <button
+              type="button"
+              class="mode-tab"
+              data-switch="usage"
+              aria-pressed="false"
+              data-i18n="tabUsage"
+            >
+              2. How to use
+            </button>
+          </div>
+
+          <div class="lang-picker">
+            <label for="langSelect" class="visually-hidden" data-i18n="langLabel">Page language</label>
+            <svg class="lang-picker-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M2 12h20" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" />
+            </svg>
+            <select id="langSelect" class="lang-select">
+              <option value="en" lang="en">English</option>
+              <option value="ru" lang="ru">Русский</option>
+              <option value="uk" lang="uk">Українська</option>
+              <option value="he" lang="he">עברית</option>
+              <option value="de" lang="de">Deutsch</option>
+              <option value="es" lang="es">Español</option>
+              <option value="fr" lang="fr">Français</option>
+              <option value="it" lang="it">Italiano</option>
+              <option value="pt" lang="pt">Português</option>
+              <option value="pl" lang="pl">Polski</option>
+              <option value="tr" lang="tr">Türkçe</option>
+              <option value="zh" lang="zh">中文</option>
+              <option value="ja" lang="ja">日本語</option>
+              <option value="ko" lang="ko">한국어</option>
+            </select>
+          </div>
         </div>
       </div>
     </header>
@@ -70,19 +99,19 @@
             <div class="hero-copy">
               <span class="eyebrow">
                 <span class="eyebrow-dot" aria-hidden="true"></span>
-                <span>One quick step</span>
+                <span data-i18n="pinEyebrow">One quick step</span>
               </span>
 
-              <h1 class="hero-title">Pin Word Explainer to your toolbar</h1>
+              <h1 class="hero-title" data-i18n="pinTitle">Pin Word Explainer to your toolbar</h1>
 
-              <p class="hero-lead">
+              <p class="hero-lead" data-i18n="pinLead">
                 Keep instant word lookup and language settings one click away on every tab. This page updates automatically as soon as you pin it.
               </p>
 
               <ol class="steps-list">
                 <li class="step-item">
                   <span class="step-badge" aria-hidden="true">1</span>
-                  <p class="step-text">
+                  <p class="step-text" data-i18n-rich="pinStep1">
                     Click the <strong>Extensions</strong> icon
                     <svg class="inline-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5a2.7 2.7 0 0 1 0 5.4H2V20c0 1.1.9 2 2 2h3.8v-1.5a2.7 2.7 0 0 1 5.4 0V22H17c1.1 0 2-.9 2-2v-4h1.5a2.5 2.5 0 0 0 0-5Z" />
@@ -92,7 +121,7 @@
                 </li>
                 <li class="step-item">
                   <span class="step-badge" aria-hidden="true">2</span>
-                  <p class="step-text">
+                  <p class="step-text" data-i18n-rich="pinStep2">
                     Click the <strong>Pin</strong> icon
                     <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <path d="M12 17v5" />
@@ -104,8 +133,8 @@
               </ol>
 
               <p class="hero-hint">
-                <span>Already pinned?</span>
-                <button type="button" class="text-link-btn" data-switch="usage">
+                <span data-i18n="pinHint">Already pinned?</span>
+                <button type="button" class="text-link-btn" data-switch="usage" data-i18n-arrow-end="pinHintCta">
                   See how to use it &rarr;
                 </button>
               </p>
@@ -116,6 +145,7 @@
                 class="visual-frame"
                 role="img"
                 aria-label="Illustration of Chrome's top-right toolbar showing the Extensions puzzle icon and the Pin button next to Word Explainer"
+                data-i18n-aria="pinVisualAria"
               >
                 <div class="browser-top" aria-hidden="true">
                   <div class="window-dots">
@@ -123,7 +153,7 @@
                     <span></span>
                     <span></span>
                   </div>
-                  <div class="omnibox">wordexplainer.app/welcome</div>
+                  <div class="omnibox" dir="ltr">wordexplainer.app/welcome</div>
                   <div class="toolbar-actions">
                     <span class="toolbar-btn toolbar-btn-puzzle">
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -145,9 +175,9 @@
 
                   <div class="extensions-menu">
                     <div class="extensions-menu-header">
-                      <span>Extensions</span>
+                      <span data-i18n="mockExtHeader">Extensions</span>
                     </div>
-                    <div class="extensions-menu-sub">Full access</div>
+                    <div class="extensions-menu-sub" data-i18n="mockExtSub">Full access</div>
 
                     <div class="extension-row extension-row-highlight">
                       <div class="extension-meta">
@@ -172,7 +202,7 @@
                     <div class="extension-row extension-row-muted">
                       <div class="extension-meta">
                         <span class="extension-placeholder-icon"></span>
-                        <span class="extension-name">Another Extension</span>
+                        <span class="extension-name" data-i18n="mockExtOther">Another Extension</span>
                       </div>
                       <span class="pin-target-muted">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -197,15 +227,15 @@
                 <span id="usageEyebrow">You're all set</span>
               </span>
 
-              <h1 class="hero-title">Highlight any word to get an instant explanation</h1>
+              <h1 class="hero-title" data-i18n="usageTitle">Highlight any word to get an instant explanation</h1>
 
-              <p class="hero-lead">
-                Select a word, term, phrase, or acronym on any webpage, then click <strong>Explain</strong> to read a short, context-aware definition without leaving the page.
+              <p class="hero-lead" data-i18n-rich="usageLead">
+                Select a word, term, phrase, or acronym on any webpage, then click <strong lang="en">Explain</strong> to read a short, context-aware definition without leaving the page.
               </p>
 
               <div class="try-box">
-                <p class="try-label">Try it right here</p>
-                <p class="try-sample">
+                <p class="try-label" data-i18n="tryLabel">Try it right here</p>
+                <p class="try-sample" data-i18n-rich="trySample">
                   Highlight a term below: Modern payment APIs rely on
                   <span class="try-word">idempotency</span> keys and
                   <span class="try-word">heuristic</span> checks to keep
@@ -214,8 +244,8 @@
               </div>
 
               <p class="hero-hint">
-                <span>Need the toolbar shortcut?</span>
-                <button type="button" class="text-link-btn" data-switch="pin">
+                <span data-i18n="usageHint">Need the toolbar shortcut?</span>
+                <button type="button" class="text-link-btn" data-switch="pin" data-i18n="usageHintCta">
                   Show pin guide
                 </button>
               </p>
@@ -226,11 +256,12 @@
                 class="visual-frame"
                 role="img"
                 aria-label="Illustration showing a highlighted word on a webpage, the floating Explain button, and the Word Explainer definition card"
+                data-i18n-aria="usageVisualAria"
               >
                 <div class="usage-stage" aria-hidden="true">
                   <div class="mock-article">
-                    <p class="mock-article-kicker">On any webpage</p>
-                    <p class="mock-article-text">
+                    <p class="mock-article-kicker" data-i18n="mockArticleKicker">On any webpage</p>
+                    <p class="mock-article-text" data-i18n-rich="mockArticleText">
                       In distributed systems, <span class="mock-selected">idempotency</span> ensures that retrying a network request won't charge a customer twice.
                     </p>
                     <div class="mock-pill-row">
@@ -238,9 +269,9 @@
                         <svg class="mock-pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                           <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z" />
                         </svg>
-                        <span>Explain</span>
+                        <span lang="en">Explain</span>
                       </span>
-                      <span class="mock-pill-arrow">&larr; Click the floating button</span>
+                      <span class="mock-pill-arrow" data-i18n-arrow-start="mockPillArrow">&larr; Click the floating button</span>
                     </div>
                   </div>
 
@@ -248,7 +279,7 @@
                     <div class="mock-card-header">
                       <div>
                         <p class="mock-card-brand">Word Explainer</p>
-                        <p class="mock-card-term">idempotency</p>
+                        <p class="mock-card-term" data-i18n="mockTerm">idempotency</p>
                       </div>
                       <img
                         class="mock-card-icon"
@@ -260,14 +291,14 @@
                     </div>
                     <div class="mock-card-body">
                       <div>
-                        <p class="mock-section-label">Definition</p>
-                        <p class="mock-section-text">
+                        <p class="mock-section-label" data-i18n="mockDefLabel">Definition</p>
+                        <p class="mock-section-text" data-i18n="mockDefText">
                           A property of an operation where running it multiple times produces the same result as running it once.
                         </p>
                       </div>
                       <div class="mock-context-box">
-                        <p class="mock-section-label">In this context</p>
-                        <p class="mock-section-text">
+                        <p class="mock-section-label" data-i18n="mockCtxLabel">In this context</p>
+                        <p class="mock-section-text" data-i18n="mockCtxText">
                           Protects payment retries from creating duplicate charges when a request is sent more than once.
                         </p>
                       </div>
@@ -283,8 +314,8 @@
       <section class="tips-section" aria-labelledby="tipsHeading">
         <div class="container">
           <div class="tips-header">
-            <h2 id="tipsHeading" class="tips-heading">Good to know</h2>
-            <span class="scroll-cue" aria-hidden="true">3 quick tips &darr;</span>
+            <h2 id="tipsHeading" class="tips-heading" data-i18n="tipsHeading">Good to know</h2>
+            <span class="scroll-cue" aria-hidden="true" data-i18n-arrow-down="scrollCue">3 quick tips &darr;</span>
           </div>
 
           <div class="tips-grid">
@@ -294,8 +325,8 @@
                   <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z" />
                 </svg>
               </span>
-              <h3 class="tip-title">Context-aware answers</h3>
-              <p class="tip-body">
+              <h3 class="tip-title" data-i18n="tip1Title">Context-aware answers</h3>
+              <p class="tip-body" data-i18n="tip1Body">
                 Word Explainer reads the surrounding sentence so acronyms, jargon, and idioms match what you are actually reading.
               </p>
             </article>
@@ -308,8 +339,8 @@
                   <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" />
                 </svg>
               </span>
-              <h3 class="tip-title">Matches your language</h3>
-              <p class="tip-body">
+              <h3 class="tip-title" data-i18n="tip2Title">Matches your language</h3>
+              <p class="tip-body" data-i18n="tip2Body">
                 Explanations automatically match the page's language, or you can lock a preferred language anytime from the popup.
               </p>
             </article>
@@ -321,8 +352,8 @@
                   <path d="m21 21-4.3-4.3" />
                 </svg>
               </span>
-              <h3 class="tip-title">Quick lookup from the toolbar</h3>
-              <p class="tip-body">
+              <h3 class="tip-title" data-i18n="tip3Title">Quick lookup from the toolbar</h3>
+              <p class="tip-body" data-i18n="tip3Body">
                 Click the pinned Word Explainer icon to type any word manually or pause on-page selection with a single toggle.
               </p>
             </article>
@@ -333,12 +364,25 @@
 
     <footer class="footer">
       <div class="container footer-inner">
-        <p class="footer-note">Word Explainer for Chrome</p>
-        <p class="footer-note">Tip: Press Esc or click outside a card to dismiss it instantly.</p>
+        <p class="footer-note" data-i18n="footerBrand">Word Explainer for Chrome</p>
+        <p class="footer-note" data-i18n="footerTip">Tip: Press Esc or click outside a card to dismiss it instantly.</p>
       </div>
     </footer>
 
+    <template id="tplExtIcon">
+      <svg class="inline-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5a2.7 2.7 0 0 1 0 5.4H2V20c0 1.1.9 2 2 2h3.8v-1.5a2.7 2.7 0 0 1 5.4 0V22H17c1.1 0 2-.9 2-2v-4h1.5a2.5 2.5 0 0 0 0-5Z" />
+      </svg>
+    </template>
+    <template id="tplPinIcon">
+      <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 17v5" />
+        <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1Z" />
+      </svg>
+    </template>
+
     <script src="../assets/analytics.js" defer></script>
-    <script src="../assets/welcome.js" defer></script>
+    <script src="../assets/welcome-i18n.js"></script>
+    <script src="../assets/welcome.js"></script>
   </body>
 </html>
